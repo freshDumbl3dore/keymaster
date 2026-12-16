@@ -414,9 +414,15 @@ body.door-opening .mission {
   padding: 148px 0 60px;
   margin: 0;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   transform: translateX(-50%);
   transform-origin: center top;
   animation: challenge-emerge 1.7s ease both;
+}
+
+body.door-opening .mission::-webkit-scrollbar {
+  display: none;
 }
 
 body.door-opening {
