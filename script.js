@@ -77,6 +77,7 @@ const countdown = document.querySelector("#countdown");
 const countdownNumber = document.querySelector("#countdown-number");
 const reveal = document.querySelector("#reveal");
 const confettiLayer = document.querySelector("#confetti-layer");
+const portalMask = document.querySelector("#portal-mask");
 const startButton = document.querySelector("#start-button");
 const answerForm = document.querySelector("#answer-form");
 const answerInput = document.querySelector("#answer-input");
@@ -267,6 +268,10 @@ function startMission() {
   window.clearTimeout(countdownTimer);
   window.clearTimeout(confettiTimer);
   document.body.classList.remove("door-opening");
+  portalMask.style.removeProperty("--portal-left");
+  portalMask.style.removeProperty("--portal-top");
+  portalMask.style.removeProperty("--portal-radius-x");
+  portalMask.style.removeProperty("--portal-radius-y");
   confettiLayer.replaceChildren();
   intro.classList.add("hidden");
   countdown.classList.add("hidden");
@@ -286,6 +291,11 @@ function openDoor() {
   currentPuzzle = 0;
   renderPuzzle();
   mission.classList.remove("hidden");
+  const doorBounds = document.querySelector(".door-scene").getBoundingClientRect();
+  portalMask.style.setProperty("--portal-left", `${doorBounds.left + doorBounds.width / 2}px`);
+  portalMask.style.setProperty("--portal-top", `${doorBounds.top + doorBounds.height / 2}px`);
+  portalMask.style.setProperty("--portal-radius-x", `${doorBounds.width * 0.39}px`);
+  portalMask.style.setProperty("--portal-radius-y", `${doorBounds.height * 0.44}px`);
   document.body.classList.add("door-opening");
   doorTimer = window.setTimeout(() => {
     startMission();
