@@ -939,7 +939,9 @@ form label {
 }
 
 .print-button {
-  margin-top: 22px;
+  display: flex;
+  width: fit-content;
+  margin: 22px auto 0;
 }
 
 .restart-button {
