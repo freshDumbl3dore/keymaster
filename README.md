@@ -24,4 +24,4 @@ Die Rätsel samt Lösungen und gestuften Hinweisen stehen direkt darunter im Arr
 4. Wähle den Branch `main` und als Ordner `/(root)`, dann speichere.
 5. Nach dem Deployment zeigt GitHub Pages die veröffentlichte URL in den Pages-Einstellungen an.
 
-Die Seite ist statisch und benötigt keinen Server. Der Gutschein kann nach dem letzten Rätsel über **Gutschein drucken** gedruckt oder als PDF gespeichert werden.
+Die Seite ist statisch und benötigt keinen Server. Nach dem letzten Rätsel zählt die Seite von drei herunter und enthüllt den Gutschein mit Konfetti. Der Gutschein kann anschließend über **Gutschein drucken** gedruckt oder als PDF gespeichert werden.

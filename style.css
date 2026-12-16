@@ -539,6 +539,73 @@ form label {
   padding-top: 65px;
 }
 
+.confetti-layer {
+  position: fixed;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  inset: 0;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--confetti-color);
+  opacity: 0.95;
+  animation: confetti-fall var(--duration) linear var(--delay) forwards;
+}
+
+.confetti-piece-round {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.countdown {
+  width: min(100%, 680px);
+  min-height: min(65vh, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0;
+  margin: 0 auto;
+  text-align: center;
+  animation: rise-in 450ms ease both;
+}
+
+.countdown .eyebrow {
+  justify-content: center;
+}
+
+.countdown-copy {
+  margin: 18px 0 0;
+  color: #c0c3c0;
+  font-size: 15px;
+}
+
+.countdown-number {
+  margin: 4px 0;
+  color: var(--accent);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(110px, 28vw, 190px);
+  line-height: 1;
+  text-shadow: 0 0 48px rgba(229, 165, 108, 0.18);
+}
+
+.countdown-pop {
+  animation: countdown-pop 720ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.countdown-note {
+  margin: 15px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .reveal-heading {
   display: flex;
   align-items: center;
@@ -701,6 +768,27 @@ form label {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes countdown-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  to {
+    opacity: 0;
+    transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin));
   }
 }
 

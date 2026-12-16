@@ -73,7 +73,10 @@ const puzzles = [
 
 const intro = document.querySelector("#intro");
 const mission = document.querySelector("#mission");
+const countdown = document.querySelector("#countdown");
+const countdownNumber = document.querySelector("#countdown-number");
 const reveal = document.querySelector("#reveal");
+const confettiLayer = document.querySelector("#confetti-layer");
 const startButton = document.querySelector("#start-button");
 const answerForm = document.querySelector("#answer-form");
 const answerInput = document.querySelector("#answer-input");
@@ -83,6 +86,8 @@ const hintText = document.querySelector("#hint-text");
 const restartButton = document.querySelector("#restart-button");
 let currentPuzzle = 0;
 let hintsShown = 0;
+let countdownTimer;
+let confettiTimer;
 
 function normalizeAnswer(value) {
   return value
@@ -201,8 +206,67 @@ function renderPuzzle() {
   answerInput.focus();
 }
 
+function launchConfetti() {
+  const colors = ["#e5a56c", "#a9c5a5", "#f3efe5", "#87a8b8", "#d89185"];
+  for (let index = 0; index < 80; index += 1) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 260)}px`);
+    piece.style.setProperty("--spin", `${360 + Math.random() * 720}deg`);
+    piece.style.setProperty("--duration", `${2.8 + Math.random() * 1.5}s`);
+    piece.style.setProperty("--delay", `${Math.random() * 0.55}s`);
+    piece.style.setProperty("--confetti-color", colors[Math.floor(Math.random() * colors.length)]);
+    if (Math.random() > 0.5) {
+      piece.classList.add("confetti-piece-round");
+    }
+    confettiLayer.append(piece);
+  }
+  confettiTimer = window.setTimeout(() => confettiLayer.replaceChildren(), 5000);
+}
+
+function showVoucher() {
+  countdown.classList.add("hidden");
+  reveal.classList.remove("hidden");
+  document.querySelector("#voucher-title").textContent = voucher.title;
+  document.querySelector("#voucher-message").textContent = voucher.message;
+  document.querySelector("#voucher-from").textContent = voucher.from;
+  document.querySelector("#print-button").focus();
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    launchConfetti();
+  }
+}
+
+function startRevealCountdown() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let remaining = 3;
+  mission.classList.add("hidden");
+  countdown.classList.remove("hidden");
+  countdown.focus();
+
+  const tick = () => {
+    if (remaining === 0) {
+      showVoucher();
+      return;
+    }
+    countdownNumber.textContent = String(remaining);
+    if (!reducedMotion) {
+      countdownNumber.classList.remove("countdown-pop");
+      void countdownNumber.offsetWidth;
+      countdownNumber.classList.add("countdown-pop");
+    }
+    remaining -= 1;
+    countdownTimer = window.setTimeout(tick, 1000);
+  };
+  tick();
+}
+
 function startMission() {
+  window.clearTimeout(countdownTimer);
+  window.clearTimeout(confettiTimer);
+  confettiLayer.replaceChildren();
   intro.classList.add("hidden");
+  countdown.classList.add("hidden");
   reveal.classList.add("hidden");
   mission.classList.remove("hidden");
   currentPuzzle = 0;
@@ -224,12 +288,7 @@ answerForm.addEventListener("submit", (event) => {
 
   feedback.classList.remove("is-error");
   if (currentPuzzle === puzzles.length - 1) {
-    mission.classList.add("hidden");
-    reveal.classList.remove("hidden");
-    document.querySelector("#voucher-title").textContent = voucher.title;
-    document.querySelector("#voucher-message").textContent = voucher.message;
-    document.querySelector("#voucher-from").textContent = voucher.from;
-    document.querySelector("#print-button").focus();
+    startRevealCountdown();
     return;
   }
 
