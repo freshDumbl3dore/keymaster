@@ -121,6 +121,7 @@ a:focus-visible {
 
 .intro {
   position: relative;
+  z-index: 2;
   width: min(100%, 680px);
   padding: clamp(68px, 12vh, 118px) 0 80px;
   margin: 0 auto;
@@ -257,12 +258,6 @@ h1 span,
   cursor: wait;
 }
 
-.door-caption {
-  margin-bottom: 12px;
-  color: #b6bcba;
-  font-size: 11px;
-}
-
 .door-scene {
   position: relative;
   z-index: 2;
@@ -271,7 +266,7 @@ h1 span,
   display: block;
   perspective: 900px;
   transform-origin: 50% 56%;
-  transition: transform 1.25s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 1.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .door-frame {
@@ -292,7 +287,7 @@ h1 span,
   border-radius: 62px 62px 0 0;
   background:
     radial-gradient(ellipse at 50% 38%, rgba(255, 215, 150, 0.95), rgba(229, 165, 108, 0.48) 35%, transparent 76%),
-    #262b2c;
+    transparent;
   opacity: 0.18;
   transition: opacity 650ms ease;
 }
@@ -306,7 +301,7 @@ h1 span,
   box-shadow: inset 8px 0 14px rgba(255, 255, 255, 0.035), 5px 4px 12px rgba(0, 0, 0, 0.28);
   transform-origin: left center;
   transform-style: preserve-3d;
-  transition: transform 850ms cubic-bezier(0.42, 0, 0.25, 1);
+  transition: transform 1.15s cubic-bezier(0.42, 0, 0.25, 1);
 }
 
 .door-panel-inset {
@@ -388,7 +383,7 @@ h1 span,
 
 .door-opening .door-scene {
   z-index: 20;
-  transform: scale(5);
+  transform: scale(12);
 }
 
 .door-opening .doorway-light {
@@ -397,6 +392,22 @@ h1 span,
 
 .door-opening .door-panel {
   transform: rotateY(-108deg);
+}
+
+body.door-opening .mission {
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  left: 50%;
+  width: min(calc(100% - 48px), 680px);
+  height: 100vh;
+  height: 100dvh;
+  padding: 148px 0 60px;
+  margin: 0;
+  overflow-y: auto;
+  transform: translateX(-50%);
+  transform-origin: center top;
+  animation: challenge-emerge 1.7s ease both;
 }
 
 .mission,
@@ -930,6 +941,17 @@ form label {
   }
 }
 
+@keyframes challenge-emerge {
+  from {
+    opacity: 0.25;
+    transform: translateX(-50%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
 @keyframes confetti-fall {
   to {
     opacity: 0;
@@ -979,12 +1001,6 @@ form label {
     height: 140px;
   }
 
-  .door-caption {
-    max-width: 115px;
-    font-size: 9px;
-    text-align: center;
-  }
-
   .door-panel-inset-top {
     height: 42px;
   }
@@ -994,7 +1010,12 @@ form label {
   }
 
   .door-opening .door-scene {
-    transform: scale(6.5);
+    transform: scale(12);
+  }
+
+  body.door-opening .mission {
+    width: min(calc(100% - 36px), 680px);
+    padding-top: 117px;
   }
 
   .morse-reference {

@@ -283,11 +283,14 @@ function openDoor() {
   }
 
   startButton.disabled = true;
+  currentPuzzle = 0;
+  renderPuzzle();
+  mission.classList.remove("hidden");
   document.body.classList.add("door-opening");
   doorTimer = window.setTimeout(() => {
     startMission();
     startButton.disabled = false;
-  }, 1400);
+  }, 1750);
 }
 
 startButton.addEventListener("click", openDoor);
