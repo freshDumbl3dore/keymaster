@@ -268,10 +268,12 @@ function startMission() {
   window.clearTimeout(countdownTimer);
   window.clearTimeout(confettiTimer);
   document.body.classList.remove("door-opening");
+  document.documentElement.classList.remove("door-opening");
   portalMask.style.removeProperty("--portal-left");
   portalMask.style.removeProperty("--portal-top");
   portalMask.style.removeProperty("--portal-radius-x");
   portalMask.style.removeProperty("--portal-radius-y");
+  mission.classList.remove("door-entered");
   confettiLayer.replaceChildren();
   intro.classList.add("hidden");
   countdown.classList.add("hidden");
@@ -279,6 +281,17 @@ function startMission() {
   mission.classList.remove("hidden");
   currentPuzzle = 0;
   renderPuzzle();
+}
+
+function finishDoorOpening() {
+  document.body.classList.remove("door-opening");
+  document.documentElement.classList.remove("door-opening");
+  portalMask.style.removeProperty("--portal-left");
+  portalMask.style.removeProperty("--portal-top");
+  portalMask.style.removeProperty("--portal-radius-x");
+  portalMask.style.removeProperty("--portal-radius-y");
+  intro.classList.add("hidden");
+  mission.classList.add("door-entered");
 }
 
 function openDoor() {
@@ -297,8 +310,9 @@ function openDoor() {
   portalMask.style.setProperty("--portal-radius-x", `${doorBounds.width * 0.39}px`);
   portalMask.style.setProperty("--portal-radius-y", `${doorBounds.height * 0.44}px`);
   document.body.classList.add("door-opening");
+  document.documentElement.classList.add("door-opening");
   doorTimer = window.setTimeout(() => {
-    startMission();
+    finishDoorOpening();
     startButton.disabled = false;
   }, 1750);
 }

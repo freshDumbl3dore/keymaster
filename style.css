@@ -30,8 +30,8 @@ body {
     var(--night);
 }
 
-body.door-opening {
-  overflow: hidden;
+html.door-opening {
+  overflow-x: clip;
 }
 
 button,
@@ -391,7 +391,7 @@ h1 span,
 }
 
 .door-opening .doorway-light {
-  opacity: 0.45;
+  animation: doorway-glow 1.7s ease-in-out both;
 }
 
 .door-opening .door-action {
@@ -417,6 +417,10 @@ body.door-opening .mission {
   transform: translateX(-50%);
   transform-origin: center top;
   animation: challenge-emerge 1.7s ease both;
+}
+
+body.door-opening {
+  overflow: hidden;
 }
 
 .portal-mask {
@@ -455,6 +459,10 @@ body.door-opening .portal-mask {
   padding: 66px 0 60px;
   margin: 0 auto;
   animation: rise-in 450ms ease both;
+}
+
+.mission.door-entered {
+  animation: none;
 }
 
 .mission-heading {
@@ -988,6 +996,18 @@ form label {
   to {
     opacity: 1;
     transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes doorway-glow {
+  0% {
+    opacity: 0.18;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
   }
 }
 
