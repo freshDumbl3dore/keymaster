@@ -290,14 +290,14 @@ function createVoucherPdf() {
   const message = document.querySelector("#voucher-message").textContent.trim();
   const sender = document.querySelector("#voucher-from").textContent.trim();
   const titleLines = wrapPdfText(title, 25);
-  const messageLines = wrapPdfText(message, 64);
+  const messageLines = wrapPdfText(message, 58);
   const ink = [0.106, 0.157, 0.196];
   const muted = [0.349, 0.388, 0.420];
   const accent = [0.725, 0.435, 0.239];
   const gold = [0.898, 0.647, 0.424];
   const paper = [0.953, 0.937, 0.898];
   const page = [0.976, 0.969, 0.949];
-  const titleStartY = 468;
+  const titleStartY = 456;
   const titleLineHeight = titleLines.length > 2 ? 27 : 30;
   const messageStartY = titleStartY - titleLines.length * titleLineHeight - 7;
   const messageLineHeight = 14;
@@ -307,7 +307,7 @@ function createVoucherPdf() {
     `${page.map((channel) => channel.toFixed(3)).join(" ")} rg 0 0 595 842 re f`,
     "0.067 0.102 0.141 rg 40 243 515 392 re f",
     "0.725 0.435 0.239 RG 1.2 w 40 243 515 392 re S",
-    "0.953 0.937 0.898 rg 49 307 497 224 re f",
+    "0.953 0.937 0.898 rg 61 319 473 200 re f",
     "0.102 0.149 0.192 rg 49 531 497 95 re f",
     "0.067 0.102 0.141 rg 49 251 497 56 re f",
     "0.835 0.788 0.722 RG 0.55 w 54 248 487 382 re S",
@@ -319,24 +319,24 @@ function createVoucherPdf() {
     pdfText("AKTE 01", 485, 600, 8, "F5", paper),
     pdfText("GUTSCHEIN", 68, 567, 24, "F4", paper),
     pdfText("FÜR GEMEINSAME ZEIT", 70, 548, 8, "F1", gold),
-    pdfText("Für Agentin Anja & Agent Klaus", 68, 505, 10, "F2", accent),
+    pdfText("Für Agentin Anja & Agent Klaus", 78, 493, 10, "F2", accent),
     pdfText("Termin & Ort", 430, 282, 8, "F2", gold),
     pdfText("bestimmen wir zusammen", 430, 269, 8, "F1", paper),
     pdfCircle(40, 419, 11, page),
     pdfCircle(555, 419, 11, page),
-    "0.855 0.792 0.690 RG 1.1 w 447 367 m 447 445 l 447 471 466 490 491 490 c 516 490 535 471 535 445 c 535 367 l S",
-    "0.855 0.792 0.690 RG 0.75 w 459 367 m 459 440 l 459 460 473 477 491 477 c 509 477 523 460 523 440 c 523 367 l S",
-    pdfCircle(514, 404, 3, accent)
+    "0.855 0.792 0.690 RG 1.1 w 430 350 m 430 424 l 430 451 450 472 474 472 c 498 472 518 451 518 424 c 518 350 l S",
+    "0.855 0.792 0.690 RG 0.75 w 442 350 m 442 420 l 442 440 456 459 474 459 c 492 459 506 440 506 420 c 506 350 l S",
+    pdfCircle(499, 390, 3, accent)
   ].join("\n");
 
   titleLines.forEach((line, index) => {
-    content += pdfText(line, 68, titleStartY - index * titleLineHeight, titleLineHeight - 4, "F4", ink);
+    content += pdfText(line, 78, titleStartY - index * titleLineHeight, titleLineHeight - 4, "F4", ink);
   });
   messageLines.forEach((line, index) => {
-    content += pdfText(line, 68, messageStartY - index * messageLineHeight, 10, "F1", muted);
+    content += pdfText(line, 78, messageStartY - index * messageLineHeight, 10, "F1", muted);
   });
 
-  content += `0.835 0.788 0.722 RG 0.55 w 68 ${footerLineY} m 527 ${footerLineY} l S\n`;
+  content += `0.835 0.788 0.722 RG 0.55 w 78 ${footerLineY} m 517 ${footerLineY} l S\n`;
   content += pdfText(sender, 68, 274, 9, "F1", paper);
 
   const objects = [
