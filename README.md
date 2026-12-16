@@ -8,6 +8,10 @@ Der Einstieg führt über eine animierte Tür zum ersten Rätsel. Bei aktivierte
 
 Öffne `index.html` in einem Browser. Die Schriftarten werden von Google Fonts geladen; ohne Internetverbindung verwendet die Seite Ersatzschriften.
 
+## Druckkarte für die Eltern
+
+Öffne `karte.html` und drucke die Vorlage im A4-Hochformat mit 100&nbsp;% Skalierung. Die A6-Karte wird mittig platziert und kann entlang des Kartenrands ausgeschnitten werden. Der QR-Code wird aus `qr_code.svg` eingebunden.
+
 ## Gutschein personalisieren
 
 Öffne `script.js` und passe am Anfang die drei Texte in `voucher` an:
