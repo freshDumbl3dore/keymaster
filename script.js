@@ -7,44 +7,67 @@ const voucher = {
 
 const puzzles = [
   {
-    category: "Wortsalat",
-    title: "Ein gutes Team",
-    prompt: "Für diese Mission braucht ihr die wichtigste Zutat. Bringt die Buchstaben in die richtige Reihenfolge.",
-    display: "letters",
-    letters: "M A E T",
-    answer: "TEAM",
-    hint: "Es ist das, was ihr als Familie seid, wenn ihr zusammenarbeitet.",
-    success: "Genau: Zusammen seid ihr ein starkes Team."
+    category: "Funknachricht",
+    title: "Das Signal im Rauschen",
+    prompt: "Ein altes Funkgerät hat diese Zeichen aufgefangen. Entschlüsselt die Nachricht. Die Referenz hilft euch dabei.",
+    display: "morse",
+    morse: "-.-. / --- / -.. / .",
+    answer: "CODE",
+    hints: [
+      "Punkte und Striche stehen für Buchstaben. Das ist der Morsecode.",
+      "Die Schrägstriche trennen die Buchstaben. Sucht jede Zeichenfolge in der Referenz.",
+      "Die vier Buchstaben sind C, O, D und E."
+    ],
+    success: "Signal entschlüsselt. Der erste Hinweis ist gesichert."
   },
   {
-    category: "Geheimschrift",
-    title: "Eine verschobene Nachricht",
-    prompt: "Jeder Buchstabe wurde im Alphabet um einen Platz nach vorne geschoben. Geht einen Platz zurück, um die Nachricht zu lesen.",
-    display: "cipher",
-    cipher: "XJS",
-    answer: "WIR",
-    hint: "X wird zu W. Was wird aus J und S, wenn ihr jeweils einen Buchstaben zurückgeht?",
-    success: "Richtig! Die Mission ist für euch alle gemeinsam."
+    category: "Logik",
+    title: "Die drei Umschläge",
+    prompt: "Der Schlüssel liegt in genau einem Umschlag. Genau eine der drei Aussagen ist wahr. Wo liegt der Schlüssel?",
+    display: "logic",
+    statements: [
+      ["MOND", "Der Schlüssel liegt im Mond-Umschlag."],
+      ["SCHLÜSSEL", "Der Schlüssel liegt nicht im Schlüssel-Umschlag."],
+      ["STERN", "Der Schlüssel liegt nicht im Mond-Umschlag."]
+    ],
+    answer: "SCHLUESSEL",
+    hints: [
+      "Prüft die drei möglichen Orte nacheinander: Mond, Schlüssel und Stern.",
+      "Für jeden Ort zählt, wie viele Aussagen dann wahr wären.",
+      "Beim richtigen Umschlag muss genau eine Aussage wahr sein."
+    ],
+    success: "Richtig kombiniert. Ihr habt den Schlüssel gefunden."
   },
   {
-    category: "Zahlenfolge",
-    title: "Der nächste Schritt",
-    prompt: "Der Zahlencode folgt einer Regel. Findet die nächste Zahl und gebt sie ein.",
-    display: "sequence",
-    sequence: ["3", "6", "12", "24", "?"],
-    answer: "48",
-    hint: "Schaut, was mit jeder Zahl passiert, wenn ihr zur nächsten weitergeht.",
-    success: "Code bestätigt. Ihr habt den Rhythmus erkannt."
+    category: "Ziffernrätsel",
+    title: "Die Zahl auf dem Schlüssel",
+    prompt: "Gesucht ist eine Zahl mit genau zwei Ziffern. Beide Hinweise treffen zu:",
+    display: "number",
+    clues: [
+      "Die Summe der beiden Ziffern ist 9.",
+      "Die Zehnerziffer ist doppelt so groß wie die Einerziffer."
+    ],
+    answer: "63",
+    hints: [
+      "Nennt die Einerziffer x. Dann ist die Zehnerziffer 2x.",
+      "Die Ziffernsumme lautet also x + 2x = 9.",
+      "Die Einerziffer ist 3 und die Zehnerziffer 6."
+    ],
+    success: "Zahl gefunden. Das Schloss gibt den Weg frei."
   },
   {
-    category: "Der letzte Hinweis",
-    title: "Was zählt am meisten?",
-    prompt: "Ordnet die Buchstaben. Gesucht ist das Wort, das all eure bisherigen Lösungen verbindet.",
-    display: "letters",
-    letters: "M A I E G S M E N",
-    answer: "GEMEINSAM",
-    hint: "Die Lösung beschreibt, wie ihr die Rätsel gerade löst – und was diesen Gutschein besonders macht.",
-    success: "Ihr habt alle Hinweise verbunden. Die Überraschung wartet!"
+    category: "Koordinatencode",
+    title: "Die letzte Tür",
+    prompt: "Jedes Zahlenpaar gibt zuerst die Zeile, dann die Spalte an. Lest die Buchstaben der Reihe nach. I und J teilen sich ein Feld.",
+    display: "polybius",
+    coordinates: "55 · 45 · 43 · 11 · 32 · 32 · 15 · 33",
+    answer: "ZUSAMMEN",
+    hints: [
+      "Sucht für jedes Zahlenpaar das Feld an der entsprechenden Zeile und Spalte.",
+      "Das erste Paar 55 ergibt Z. Das nächste Paar ist 45.",
+      "Die acht Buchstaben ergeben das Wort, das die ganze Reise beschreibt."
+    ],
+    success: "Ihr habt die letzte Tür geöffnet."
   }
 ];
 
@@ -59,6 +82,7 @@ const hintButton = document.querySelector("#hint-button");
 const hintText = document.querySelector("#hint-text");
 const restartButton = document.querySelector("#restart-button");
 let currentPuzzle = 0;
+let hintsShown = 0;
 
 function normalizeAnswer(value) {
   return value
@@ -84,50 +108,95 @@ function renderPuzzle() {
   const content = document.querySelector("#puzzle-content");
   content.replaceChildren();
 
-  if (puzzle.display === "letters") {
-    const tiles = document.createElement("div");
-    tiles.className = "letter-scramble";
-    tiles.setAttribute("aria-label", `Buchstaben: ${puzzle.letters}`);
-    for (const letter of puzzle.letters.split(" ")) {
-      const tile = document.createElement("span");
-      tile.className = "letter-tile";
-      tile.textContent = letter;
-      tiles.append(tile);
-    }
-    content.append(tiles);
-  } else if (puzzle.display === "cipher") {
-    const code = document.createElement("span");
+  if (puzzle.display === "morse") {
+    const code = document.createElement("p");
     code.className = "cipher-word";
-    code.textContent = puzzle.cipher;
+    code.setAttribute("aria-label", `Morsecode: ${puzzle.morse}`);
+    code.textContent = puzzle.morse;
     content.append(code);
-  } else {
-    const sequence = document.createElement("div");
-    sequence.className = "sequence";
-    sequence.setAttribute("aria-label", `Zahlenfolge: ${puzzle.sequence.join(", ")}`);
-    puzzle.sequence.forEach((value, index) => {
-      const item = document.createElement("span");
-      item.textContent = value;
-      if (value === "?") {
-        item.className = "sequence-gap";
+
+    const referenceLabel = document.createElement("p");
+    referenceLabel.className = "reference-label";
+    referenceLabel.textContent = "Morse-Referenz";
+    content.append(referenceLabel);
+
+    const reference = document.createElement("div");
+    reference.className = "morse-reference";
+    const morseAlphabet = [
+      ["A", ".-"], ["B", "-..."], ["C", "-.-."], ["D", "-.."], ["E", "."],
+      ["F", "..-."], ["G", "--."], ["H", "...."], ["I", ".."], ["J", ".---"],
+      ["K", "-.-"], ["L", ".-.."], ["M", "--"], ["N", "-."], ["O", "---"],
+      ["P", ".--."], ["Q", "--.-"], ["R", ".-."], ["S", "..."], ["T", "-"],
+      ["U", "..-"], ["V", "...-"], ["W", ".--"], ["X", "-..-"], ["Y", "-.--"],
+      ["Z", "--.."]
+    ];
+    for (const [letter, signal] of morseAlphabet) {
+      const entry = document.createElement("span");
+      entry.className = "morse-entry";
+      const letterLabel = document.createElement("strong");
+      letterLabel.textContent = letter;
+      const signalLabel = document.createElement("code");
+      signalLabel.textContent = signal;
+      entry.append(letterLabel, signalLabel);
+      reference.append(entry);
+    }
+    content.append(reference);
+  } else if (puzzle.display === "logic" || puzzle.display === "number") {
+    const list = document.createElement("ul");
+    list.className = "clue-list";
+    const clues = puzzle.display === "logic" ? puzzle.statements : puzzle.clues;
+    for (const clue of clues) {
+      const item = document.createElement("li");
+      if (puzzle.display === "logic") {
+        const label = document.createElement("strong");
+        label.textContent = clue[0];
+        const statement = document.createElement("span");
+        statement.textContent = clue[1];
+        item.append(label, statement);
+      } else {
+        item.textContent = clue;
       }
-      sequence.append(item);
-      if (index < puzzle.sequence.length - 1) {
-        const arrow = document.createElement("span");
-        arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "→";
-        sequence.append(arrow);
+      list.append(item);
+    }
+    content.append(list);
+  } else if (puzzle.display === "polybius") {
+    const code = document.createElement("p");
+    code.className = "coordinate-code";
+    code.setAttribute("aria-label", `Koordinaten: ${puzzle.coordinates}`);
+    code.textContent = puzzle.coordinates;
+    content.append(code);
+
+    const table = document.createElement("table");
+    table.className = "polybius-table";
+    table.setAttribute("aria-label", "Buchstabenquadrat mit Zeilen und Spalten von 1 bis 5");
+    const rows = [
+      ["", "1", "2", "3", "4", "5"],
+      ["1", "A", "B", "C", "D", "E"],
+      ["2", "F", "G", "H", "I/J", "K"],
+      ["3", "L", "M", "N", "O", "P"],
+      ["4", "Q", "R", "S", "T", "U"],
+      ["5", "V", "W", "X", "Y", "Z"]
+    ];
+    for (const row of rows) {
+      const tableRow = document.createElement("tr");
+      for (const [index, value] of row.entries()) {
+        const cell = document.createElement(index === 0 || row === rows[0] ? "th" : "td");
+        cell.textContent = value;
+        tableRow.append(cell);
       }
-    });
-    content.append(sequence);
+      table.append(tableRow);
+    }
+    content.append(table);
   }
 
   answerInput.value = "";
   answerInput.setAttribute("aria-label", `Lösung für Station ${currentPuzzle + 1}`);
   feedback.textContent = "";
   feedback.classList.remove("is-error");
-  hintText.textContent = puzzle.hint;
+  hintsShown = 0;
+  hintText.textContent = "";
   hintText.classList.add("hidden");
-  hintButton.disabled = false;
+  hintButton.disabled = puzzle.hints.length === 0;
   hintButton.innerHTML = '<span aria-hidden="true">✳</span> Einen Hinweis ansehen';
   answerInput.focus();
 }
@@ -176,9 +245,22 @@ answerForm.addEventListener("submit", (event) => {
 });
 
 hintButton.addEventListener("click", () => {
+  const hints = puzzles[currentPuzzle].hints;
+  if (hintsShown >= hints.length) {
+    return;
+  }
+  hintsShown += 1;
+  hintText.textContent = hints
+    .slice(0, hintsShown)
+    .map((hint, index) => `Hinweis ${index + 1}: ${hint}`)
+    .join("\n");
   hintText.classList.remove("hidden");
-  hintButton.disabled = true;
-  hintButton.textContent = "Hinweis eingeblendet";
+  if (hintsShown === hints.length) {
+    hintButton.disabled = true;
+    hintButton.textContent = "Alle Hinweise eingeblendet";
+  } else {
+    hintButton.innerHTML = '<span aria-hidden="true">✳</span> Noch einen Hinweis ansehen';
+  }
 });
 
 document.querySelector("#print-button").addEventListener("click", () => {

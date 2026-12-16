@@ -160,6 +160,10 @@ h1 {
   letter-spacing: -0.045em;
 }
 
+.intro h1 {
+  font-size: clamp(42px, 8vw, 78px);
+}
+
 h1 span,
 .reveal-heading h2 span {
   color: var(--accent);
@@ -335,26 +339,9 @@ h2 {
   margin: 24px 0 27px;
 }
 
-.letter-scramble {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.letter-tile {
-  width: 37px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(229, 165, 108, 0.35);
-  background: rgba(229, 165, 108, 0.07);
-  color: #f0c39b;
-  font-family: "DM Mono", monospace;
-  font-size: 17px;
-}
-
 .cipher-word {
   display: inline-block;
+  margin-bottom: 0;
   padding: 14px 18px;
   border: 1px dashed rgba(229, 165, 108, 0.5);
   color: var(--accent);
@@ -363,22 +350,99 @@ h2 {
   letter-spacing: 0.19em;
 }
 
-.sequence {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
+.reference-label {
+  margin: 20px 0 8px;
+  color: #aeb3b2;
   font-family: "DM Mono", monospace;
-  font-size: clamp(17px, 4vw, 23px);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.sequence span {
+.morse-reference {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px 12px;
+  max-width: 450px;
+}
+
+.morse-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid rgba(243, 239, 229, 0.09);
+  color: #c5cbc7;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.morse-entry strong {
   color: var(--accent);
 }
 
-.sequence .sequence-gap {
-  color: var(--muted);
+.morse-entry code {
+  color: var(--ink);
+}
+
+.clue-list {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.clue-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 14px;
+  border-left: 2px solid rgba(229, 165, 108, 0.58);
+  background: rgba(229, 165, 108, 0.06);
+  color: #e1e2dc;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.clue-list strong {
+  flex: 0 0 90px;
+  color: var(--accent);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.coordinate-code {
+  margin: 0 0 17px;
+  color: var(--accent);
+  font-family: "DM Mono", monospace;
+  font-size: clamp(15px, 3.7vw, 22px);
+  letter-spacing: 0.04em;
+  word-spacing: 0.16em;
+}
+
+.polybius-table {
+  border-collapse: separate;
+  border-spacing: 4px;
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  text-align: center;
+}
+
+.polybius-table th,
+.polybius-table td {
+  width: 39px;
+  height: 35px;
+  border: 1px solid rgba(243, 239, 229, 0.13);
+  background: rgba(9, 15, 21, 0.3);
+}
+
+.polybius-table th {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
 }
 
 .answer-row {
@@ -457,6 +521,7 @@ form label {
   color: #d5d1c5;
   font-size: 12px;
   line-height: 1.65;
+  white-space: pre-line;
 }
 
 .mission-footnote {
@@ -659,6 +724,21 @@ form label {
   .intro-copy {
     max-width: 380px;
     font-size: 14px;
+  }
+
+  .morse-reference {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 7px;
+  }
+
+  .clue-list li {
+    gap: 8px;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .clue-list strong {
+    flex-basis: 74px;
   }
 
   .intro-meta {

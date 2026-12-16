@@ -1,6 +1,6 @@
-# Operation Familienzeit
+# Das Geheimnis hinter der Tür
 
-Eine kleine, statische Rätsel-Website als digitaler Escape-Room-Gutschein. Sie benötigt weder einen Build-Schritt noch zusätzliche Pakete.
+Eine statische Rätsel-Website mit vier anspruchsvolleren Stationen und einem digitalen Escape-Room-Gutschein. Sie benötigt weder einen Build-Schritt noch zusätzliche Pakete.
 
 ## Lokal ansehen
 
@@ -14,7 +14,7 @@ Eine kleine, statische Rätsel-Website als digitaler Escape-Room-Gutschein. Sie 
 - `message`: Einladungstext
 - `from`: Absender
 
-Die Rätsel samt Lösungen und Hinweisen stehen direkt darunter im Array `puzzles`.
+Die Rätsel samt Lösungen und gestuften Hinweisen stehen direkt darunter im Array `puzzles`.
 
 ## Auf GitHub Pages veröffentlichen
 
