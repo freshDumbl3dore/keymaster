@@ -230,7 +230,7 @@ function showVoucher() {
   document.querySelector("#voucher-title").textContent = voucher.title;
   document.querySelector("#voucher-message").textContent = voucher.message;
   document.querySelector("#voucher-from").textContent = voucher.from;
-  document.querySelector("#print-button").focus();
+  document.querySelector("#print-button").focus({ preventScroll: true });
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     launchConfetti();
   }
@@ -241,7 +241,8 @@ function startRevealCountdown() {
   let remaining = 3;
   mission.classList.add("hidden");
   countdown.classList.remove("hidden");
-  countdown.focus();
+  window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  countdown.focus({ preventScroll: true });
 
   const tick = () => {
     if (remaining === 0) {
