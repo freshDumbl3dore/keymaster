@@ -2,7 +2,7 @@
 const voucher = {
   title: "Ein gemeinsamer Escape-Room-Besuch",
   message: "Wir laden euch zu einem gemeinsamen Abenteuer ein. Rätsel lösen, zusammen lachen und hoffentlich rechtzeitig entkommen – wir freuen uns auf die Zeit mit euch!",
-  from: "In Liebe, von uns beiden"
+  from: "In Liebe, Tim und Simon"
 };
 
 const puzzles = [
