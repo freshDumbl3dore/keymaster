@@ -203,7 +203,6 @@ function renderPuzzle() {
   hintText.classList.add("hidden");
   hintButton.disabled = puzzle.hints.length === 0;
   hintButton.innerHTML = '<span aria-hidden="true">✳</span> Einen Hinweis ansehen';
-  answerInput.focus();
 }
 
 function launchConfetti() {
