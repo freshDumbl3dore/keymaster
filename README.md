@@ -2,6 +2,8 @@
 
 Eine statische Rätsel-Website mit vier anspruchsvolleren Stationen und einem digitalen Escape-Room-Gutschein. Sie benötigt weder einen Build-Schritt noch zusätzliche Pakete.
 
+Der Einstieg führt über eine animierte Tür zum ersten Rätsel. Bei aktivierter Einstellung „Bewegung reduzieren“ wird die Tür ohne Animation geöffnet.
+
 ## Lokal ansehen
 
 Öffne `index.html` in einem Browser. Die Schriftarten werden von Google Fonts geladen; ohne Internetverbindung verwendet die Seite Ersatzschriften.

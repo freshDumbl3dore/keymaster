@@ -88,6 +88,7 @@ let currentPuzzle = 0;
 let hintsShown = 0;
 let countdownTimer;
 let confettiTimer;
+let doorTimer;
 
 function normalizeAnswer(value) {
   return value
@@ -262,8 +263,10 @@ function startRevealCountdown() {
 }
 
 function startMission() {
+  window.clearTimeout(doorTimer);
   window.clearTimeout(countdownTimer);
   window.clearTimeout(confettiTimer);
+  document.body.classList.remove("door-opening");
   confettiLayer.replaceChildren();
   intro.classList.add("hidden");
   countdown.classList.add("hidden");
@@ -273,7 +276,21 @@ function startMission() {
   renderPuzzle();
 }
 
-startButton.addEventListener("click", startMission);
+function openDoor() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    startMission();
+    return;
+  }
+
+  startButton.disabled = true;
+  document.body.classList.add("door-opening");
+  doorTimer = window.setTimeout(() => {
+    startMission();
+    startButton.disabled = false;
+  }, 1400);
+}
+
+startButton.addEventListener("click", openDoor);
 
 answerForm.addEventListener("submit", (event) => {
   event.preventDefault();
