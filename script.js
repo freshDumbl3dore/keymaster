@@ -91,6 +91,10 @@ let countdownTimer;
 let confettiTimer;
 let doorTimer;
 
+function scrollToPageTop(reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+}
+
 function normalizeAnswer(value) {
   return value
     .trim()
@@ -243,7 +247,7 @@ function startRevealCountdown() {
   let remaining = 3;
   mission.classList.add("hidden");
   countdown.classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  scrollToPageTop(reducedMotion);
   countdown.focus({ preventScroll: true });
 
   const tick = () => {
@@ -331,6 +335,7 @@ answerForm.addEventListener("submit", (event) => {
   }
 
   feedback.classList.remove("is-error");
+  answerInput.blur();
   if (currentPuzzle === puzzles.length - 1) {
     startRevealCountdown();
     return;
@@ -344,6 +349,7 @@ answerForm.addEventListener("submit", (event) => {
     answerInput.disabled = false;
     answerForm.querySelector("button[type='submit']").disabled = false;
     renderPuzzle();
+    scrollToPageTop();
   }, 850);
 });
 
