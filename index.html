@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a24">
+    <meta
+      name="description"
+      content="Eine kleine Rätselmission und ein Gutschein für gemeinsame Familienzeit."
+    >
+    <title>Operation Familienzeit</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Operation Familienzeit – Startseite">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span>Familien-<strong>Archiv</strong></span>
+        </a>
+        <span class="file-tag"><span class="status-dot"></span> Geheimakte Nr. 01</span>
+      </header>
+
+      <section class="intro" id="intro">
+        <p class="eyebrow"><span>Eine Mission für euch</span><span class="eyebrow-line"></span></p>
+        <h1>Operation<br><span>Familienzeit</span></h1>
+        <p class="intro-copy">
+          Eine kleine Überraschung ist unter Verschluss. Löst gemeinsam die Hinweise,
+          knackt den Code und findet heraus, was wir für euch geplant haben.
+        </p>
+        <div class="intro-meta">
+          <span><span class="meta-icon" aria-hidden="true">◷</span> ca. 10 Minuten</span>
+          <span><span class="meta-icon" aria-hidden="true">♧</span> 4 Rätsel</span>
+          <span><span class="meta-icon" aria-hidden="true">↗</span> Am besten im Team</span>
+        </div>
+        <button class="button button-primary" id="start-button" type="button">
+          Mission starten <span aria-hidden="true">→</span>
+        </button>
+        <div class="seal" aria-hidden="true">
+          <span>Nur für</span>
+          <strong>euch</strong>
+          <span>bestimmt</span>
+        </div>
+      </section>
+
+      <section class="mission hidden" id="mission" aria-live="polite">
+        <div class="mission-heading">
+          <div>
+            <p class="eyebrow"><span id="stage-label">Station 01</span><span class="eyebrow-line"></span></p>
+            <h2 id="puzzle-title"></h2>
+          </div>
+          <span class="mission-count" id="mission-count"></span>
+        </div>
+
+        <div class="progress-track" aria-label="Fortschritt">
+          <span class="progress-fill" id="progress-fill"></span>
+        </div>
+
+        <article class="puzzle-card">
+          <div class="card-topline">
+            <span class="card-label" id="puzzle-category"></span>
+            <span class="card-number" id="card-number"></span>
+          </div>
+          <p class="puzzle-prompt" id="puzzle-prompt"></p>
+          <div class="puzzle-content" id="puzzle-content"></div>
+          <form id="answer-form" novalidate>
+            <label for="answer-input" id="answer-label">Eure Lösung</label>
+            <div class="answer-row">
+              <input
+                id="answer-input"
+                name="answer"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="feedback"
+              >
+              <button class="button button-primary" type="submit">Prüfen <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="feedback" id="feedback" role="status"></p>
+          </form>
+          <div class="hint-area">
+            <button class="hint-button" id="hint-button" type="button">
+              <span aria-hidden="true">✳</span> Einen Hinweis ansehen
+            </button>
+            <p class="hint-text hidden" id="hint-text"></p>
+          </div>
+        </article>
+        <p class="mission-footnote"><span aria-hidden="true">✦</span> Keine Sorge: Ihr könnt euch Hinweise holen, wenn ihr möchtet.</p>
+      </section>
+
+      <section class="reveal hidden" id="reveal" aria-live="polite">
+        <p class="eyebrow"><span>Mission erfüllt</span><span class="eyebrow-line"></span></p>
+        <div class="reveal-heading">
+          <span class="success-icon" aria-hidden="true">✓</span>
+          <h2>Ihr habt den<br><span>Code geknackt.</span></h2>
+        </div>
+        <p class="reveal-copy">Und jetzt kommt der schönste Teil: Eure Überraschung.</p>
+        <article class="voucher" id="voucher">
+          <div class="voucher-top">
+            <span class="voucher-kicker">Gutschein für gemeinsame Zeit</span>
+            <span class="voucher-stamp">GELÖST<br>MIT LIEBE</span>
+          </div>
+          <div class="voucher-main">
+            <p class="voucher-overline">Einladung an euch</p>
+            <h3 id="voucher-title"></h3>
+            <p id="voucher-message"></p>
+          </div>
+          <div class="voucher-bottom">
+            <span id="voucher-from"></span>
+            <span>Termin &amp; Ort<br>bestimmen wir zusammen</span>
+          </div>
+          <span class="voucher-watermark" aria-hidden="true">✳</span>
+        </article>
+        <button class="button button-primary print-button" id="print-button" type="button">
+          Gutschein drucken <span aria-hidden="true">↗</span>
+        </button>
+        <button class="restart-button" id="restart-button" type="button">Mission noch einmal spielen</button>
+      </section>
+
+      <footer class="footer">
+        <span>Ein kleines Abenteuer von eurer Familie</span>
+        <span class="footer-star" aria-hidden="true">✳</span>
+      </footer>
+    </main>
+  </body>
+</html>

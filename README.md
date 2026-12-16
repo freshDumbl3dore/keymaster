@@ -1,0 +1,27 @@
+# Operation Familienzeit
+
+Eine kleine, statische Rätsel-Website als digitaler Escape-Room-Gutschein. Sie benötigt weder einen Build-Schritt noch zusätzliche Pakete.
+
+## Lokal ansehen
+
+Öffne `index.html` in einem Browser. Die Schriftarten werden von Google Fonts geladen; ohne Internetverbindung verwendet die Seite Ersatzschriften.
+
+## Gutschein personalisieren
+
+Öffne `script.js` und passe am Anfang die drei Texte in `voucher` an:
+
+- `title`: Überschrift auf dem Gutschein
+- `message`: Einladungstext
+- `from`: Absender
+
+Die Rätsel samt Lösungen und Hinweisen stehen direkt darunter im Array `puzzles`.
+
+## Auf GitHub Pages veröffentlichen
+
+1. Erstelle auf GitHub ein Repository und lade die Dateien aus diesem Ordner hoch.
+2. Öffne im Repository **Settings → Pages**.
+3. Wähle unter **Build and deployment** die Option **Deploy from a branch**.
+4. Wähle den Branch `main` und als Ordner `/(root)`, dann speichere.
+5. Nach dem Deployment zeigt GitHub Pages die veröffentlichte URL in den Pages-Einstellungen an.
+
+Die Seite ist statisch und benötigt keinen Server. Der Gutschein kann nach dem letzten Rätsel über **Gutschein drucken** gedruckt oder als PDF gespeichert werden.
