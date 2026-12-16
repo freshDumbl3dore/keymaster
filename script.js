@@ -279,55 +279,75 @@ function pdfText(text, x, y, size, font, color) {
   return `${fill} rg BT /${font} ${size} Tf 1 0 0 1 ${x} ${y} Tm (${encodePdfLiteral(text)}) Tj ET\n`;
 }
 
+function pdfCircle(x, y, radius, color) {
+  const control = radius * 0.55228475;
+  const fill = color.map((channel) => channel.toFixed(3)).join(" ");
+  return `${fill} rg ${x + radius} ${y} m ${x + radius} ${y + control} ${x + control} ${y + radius} ${x} ${y + radius} c ${x - control} ${y + radius} ${x - radius} ${y + control} ${x - radius} ${y} c ${x - radius} ${y - control} ${x - control} ${y - radius} ${x} ${y - radius} c ${x + control} ${y - radius} ${x + radius} ${y - control} ${x + radius} ${y} c f\n`;
+}
+
 function createVoucherPdf() {
   const title = document.querySelector("#voucher-title").textContent.trim();
   const message = document.querySelector("#voucher-message").textContent.trim();
   const sender = document.querySelector("#voucher-from").textContent.trim();
   const titleLines = wrapPdfText(title, 25);
-  const messageLines = wrapPdfText(message, 74);
-  const titleStartY = 472;
-  const titleLineHeight = titleLines.length > 2 ? 28 : 34;
-  const messageStartY = titleStartY - titleLines.length * titleLineHeight - 14;
-  const footerLineY = Math.max(
-    280,
-    Math.min(320, messageStartY - (messageLines.length - 1) * 15 - 30)
-  );
+  const messageLines = wrapPdfText(message, 64);
   const ink = [0.106, 0.157, 0.196];
   const muted = [0.349, 0.388, 0.420];
   const accent = [0.725, 0.435, 0.239];
+  const gold = [0.898, 0.647, 0.424];
+  const paper = [0.953, 0.937, 0.898];
+  const page = [0.976, 0.969, 0.949];
+  const titleStartY = 468;
+  const titleLineHeight = titleLines.length > 2 ? 27 : 30;
+  const messageStartY = titleStartY - titleLines.length * titleLineHeight - 7;
+  const messageLineHeight = 14;
+  const lastMessageY = messageStartY - (messageLines.length - 1) * messageLineHeight;
+  const footerLineY = Math.max(344, Math.min(356, lastMessageY - 24));
   let content = [
-    "1 1 1 rg 0 0 595 842 re f",
-    "0.953 0.937 0.898 rg 40 245 515 350 re f",
-    "0.835 0.788 0.722 RG 1 w 40 245 515 350 re S",
-    "0.725 0.435 0.239 RG 0.8 w 53 258 489 324 re S",
-    "0.835 0.788 0.722 RG 0.6 w 68 324 m 527 324 l S",
-    "0.725 0.435 0.239 RG 0.8 w 454 539 72 34 re S",
-    pdfText("GUTSCHEIN FÜR GEMEINSAME ZEIT", 68, 563, 9, "F1", accent),
-    pdfText("GELÖST", 470, 557, 8, "F2", accent),
-    pdfText("MIT LIEBE", 468, 546, 7, "F1", accent),
-    pdfText("Für Agentin Anja & Agent Klaus", 68, 510, 11, "F1", muted)
+    `${page.map((channel) => channel.toFixed(3)).join(" ")} rg 0 0 595 842 re f`,
+    "0.067 0.102 0.141 rg 40 243 515 392 re f",
+    "0.725 0.435 0.239 RG 1.2 w 40 243 515 392 re S",
+    "0.953 0.937 0.898 rg 49 307 497 224 re f",
+    "0.102 0.149 0.192 rg 49 531 497 95 re f",
+    "0.067 0.102 0.141 rg 49 251 497 56 re f",
+    "0.835 0.788 0.722 RG 0.55 w 54 248 487 382 re S",
+    "0.898 0.647 0.424 RG 0.8 w 68 542 m 527 542 l S",
+    pdfText("DAS GEHEIMNIS HINTER DER TÜR", 48, 770, 8, "F2", muted),
+    pdfText("GEHEIMAKTE NR. 01", 449, 770, 8, "F5", accent),
+    "0.835 0.788 0.722 RG 0.7 w 48 757 m 547 757 l S",
+    pdfText("FAMILIEN-ARCHIV", 68, 600, 9, "F2", gold),
+    pdfText("AKTE 01", 485, 600, 8, "F5", paper),
+    pdfText("GUTSCHEIN", 68, 567, 24, "F4", paper),
+    pdfText("FÜR GEMEINSAME ZEIT", 70, 548, 8, "F1", gold),
+    pdfText("Für Agentin Anja & Agent Klaus", 68, 505, 10, "F2", accent),
+    pdfText("Termin & Ort", 430, 282, 8, "F2", gold),
+    pdfText("bestimmen wir zusammen", 430, 269, 8, "F1", paper),
+    pdfCircle(40, 419, 11, page),
+    pdfCircle(555, 419, 11, page),
+    "0.855 0.792 0.690 RG 1.1 w 447 367 m 447 445 l 447 471 466 490 491 490 c 516 490 535 471 535 445 c 535 367 l S",
+    "0.855 0.792 0.690 RG 0.75 w 459 367 m 459 440 l 459 460 473 477 491 477 c 509 477 523 460 523 440 c 523 367 l S",
+    pdfCircle(514, 404, 3, accent)
   ].join("\n");
 
   titleLines.forEach((line, index) => {
-    content += pdfText(line, 68, titleStartY - index * titleLineHeight, titleLineHeight - 6, "F2", ink);
+    content += pdfText(line, 68, titleStartY - index * titleLineHeight, titleLineHeight - 4, "F4", ink);
   });
   messageLines.forEach((line, index) => {
-    content += pdfText(line, 68, messageStartY - index * 15, 11, "F1", muted);
+    content += pdfText(line, 68, messageStartY - index * messageLineHeight, 10, "F1", muted);
   });
 
-  content += [
-    `0.835 0.788 0.722 RG 0.6 w 68 ${footerLineY} m 527 ${footerLineY} l S`,
-    pdfText(sender, 68, footerLineY - 21, 10, "F1", muted),
-    pdfText("Termin & Ort", 430, footerLineY - 13, 8, "F1", muted),
-    pdfText("bestimmen wir zusammen", 430, footerLineY - 25, 8, "F1", muted)
-  ].join("\n");
+  content += `0.835 0.788 0.722 RG 0.55 w 68 ${footerLineY} m 527 ${footerLineY} l S\n`;
+  content += pdfText(sender, 68, 274, 9, "F1", paper);
 
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R /F4 7 0 R /F5 8 0 R >> >> /Contents 9 0 R >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>",
     `<< /Length ${content.length} >>\nstream\n${content}\nendstream`
   ];
   let pdf = "%PDF-1.4\n";
