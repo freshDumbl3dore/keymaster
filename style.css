@@ -938,7 +938,7 @@ form label {
   line-height: 1;
 }
 
-.print-button {
+.download-button {
   display: flex;
   width: fit-content;
   margin: 22px auto 0;
@@ -1146,7 +1146,7 @@ form label {
   .reveal > .eyebrow,
   .reveal-heading,
   .reveal-copy,
-  .print-button,
+  .download-button,
   .restart-button,
   .footer {
     display: none !important;

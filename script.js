@@ -76,6 +76,7 @@ const mission = document.querySelector("#mission");
 const countdown = document.querySelector("#countdown");
 const countdownNumber = document.querySelector("#countdown-number");
 const reveal = document.querySelector("#reveal");
+const downloadButton = document.querySelector("#download-button");
 const confettiLayer = document.querySelector("#confetti-layer");
 const portalMask = document.querySelector("#portal-mask");
 const startButton = document.querySelector("#start-button");
@@ -230,13 +231,142 @@ function launchConfetti() {
   confettiTimer = window.setTimeout(() => confettiLayer.replaceChildren(), 5000);
 }
 
+const winAnsiSpecialCharacters = new Map([
+  ["€", 0x80], ["‚", 0x82], ["ƒ", 0x83], ["„", 0x84], ["…", 0x85], ["†", 0x86],
+  ["‡", 0x87], ["ˆ", 0x88], ["‰", 0x89], ["Š", 0x8a], ["‹", 0x8b], ["Œ", 0x8c],
+  ["Ž", 0x8e], ["‘", 0x91], ["’", 0x92], ["“", 0x93], ["”", 0x94], ["•", 0x95],
+  ["–", 0x96], ["—", 0x97], ["˜", 0x98], ["™", 0x99], ["š", 0x9a], ["›", 0x9b],
+  ["œ", 0x9c], ["ž", 0x9e], ["Ÿ", 0x9f]
+]);
+
+function encodePdfLiteral(text) {
+  return Array.from(text, (character) => {
+    const codePoint = character.codePointAt(0);
+    const byte = codePoint <= 0xff ? codePoint : winAnsiSpecialCharacters.get(character);
+    if (byte === undefined) {
+      throw new RangeError(`PDF export does not support the character "${character}".`);
+    }
+
+    const encodedCharacter = String.fromCharCode(byte);
+    return byte === 0x28 || byte === 0x29 || byte === 0x5c
+      ? `\\${encodedCharacter}`
+      : encodedCharacter;
+  }).join("");
+}
+
+function wrapPdfText(text, maxCharacters) {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+
+  for (const word of words) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && candidate.length > maxCharacters) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line) {
+    lines.push(line);
+  }
+  return lines;
+}
+
+function pdfText(text, x, y, size, font, color) {
+  const fill = color.map((channel) => channel.toFixed(3)).join(" ");
+  return `${fill} rg BT /${font} ${size} Tf 1 0 0 1 ${x} ${y} Tm (${encodePdfLiteral(text)}) Tj ET\n`;
+}
+
+function createVoucherPdf() {
+  const title = document.querySelector("#voucher-title").textContent.trim();
+  const message = document.querySelector("#voucher-message").textContent.trim();
+  const sender = document.querySelector("#voucher-from").textContent.trim();
+  const titleLines = wrapPdfText(title, 25);
+  const messageLines = wrapPdfText(message, 74);
+  const titleStartY = 472;
+  const titleLineHeight = titleLines.length > 2 ? 28 : 34;
+  const messageStartY = titleStartY - titleLines.length * titleLineHeight - 14;
+  const footerLineY = Math.max(
+    280,
+    Math.min(320, messageStartY - (messageLines.length - 1) * 15 - 30)
+  );
+  const ink = [0.106, 0.157, 0.196];
+  const muted = [0.349, 0.388, 0.420];
+  const accent = [0.725, 0.435, 0.239];
+  let content = [
+    "1 1 1 rg 0 0 595 842 re f",
+    "0.953 0.937 0.898 rg 40 245 515 350 re f",
+    "0.835 0.788 0.722 RG 1 w 40 245 515 350 re S",
+    "0.725 0.435 0.239 RG 0.8 w 53 258 489 324 re S",
+    "0.835 0.788 0.722 RG 0.6 w 68 324 m 527 324 l S",
+    "0.725 0.435 0.239 RG 0.8 w 454 539 72 34 re S",
+    pdfText("GUTSCHEIN FÜR GEMEINSAME ZEIT", 68, 563, 9, "F1", accent),
+    pdfText("GELÖST", 470, 557, 8, "F2", accent),
+    pdfText("MIT LIEBE", 468, 546, 7, "F1", accent),
+    pdfText("Für Agentin Anja & Agent Klaus", 68, 510, 11, "F1", muted)
+  ].join("\n");
+
+  titleLines.forEach((line, index) => {
+    content += pdfText(line, 68, titleStartY - index * titleLineHeight, titleLineHeight - 6, "F2", ink);
+  });
+  messageLines.forEach((line, index) => {
+    content += pdfText(line, 68, messageStartY - index * 15, 11, "F1", muted);
+  });
+
+  content += [
+    `0.835 0.788 0.722 RG 0.6 w 68 ${footerLineY} m 527 ${footerLineY} l S`,
+    pdfText(sender, 68, footerLineY - 21, 10, "F1", muted),
+    pdfText("Termin & Ort", 430, footerLineY - 13, 8, "F1", muted),
+    pdfText("bestimmen wir zusammen", 430, footerLineY - 25, 8, "F1", muted)
+  ].join("\n");
+
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`
+  ];
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+
+  objects.forEach((object, index) => {
+    offsets.push(pdf.length);
+    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+  });
+
+  const crossReferenceOffset = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const offset of offsets.slice(1)) {
+    pdf += `${String(offset).padStart(10, "0")} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${crossReferenceOffset}\n%%EOF\n`;
+
+  return Uint8Array.from(pdf, (character) => character.charCodeAt(0));
+}
+
+function downloadVoucherPdf() {
+  const pdf = createVoucherPdf();
+  const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "gutschein-escape-room.pdf";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function showVoucher() {
   countdown.classList.add("hidden");
   reveal.classList.remove("hidden");
   document.querySelector("#voucher-title").textContent = voucher.title;
   document.querySelector("#voucher-message").textContent = voucher.message;
   document.querySelector("#voucher-from").textContent = voucher.from;
-  document.querySelector("#print-button").focus({ preventScroll: true });
+  downloadButton.focus({ preventScroll: true });
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     launchConfetti();
   }
@@ -372,8 +502,6 @@ hintButton.addEventListener("click", () => {
   }
 });
 
-document.querySelector("#print-button").addEventListener("click", () => {
-  window.print();
-});
+downloadButton.addEventListener("click", downloadVoucherPdf);
 
 restartButton.addEventListener("click", startMission);
