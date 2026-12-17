@@ -27,12 +27,12 @@ const puzzles = [
     display: "logic",
     statements: [
       ["MOND", "Der Schlüssel liegt im Mond-Umschlag."],
-      ["SCHLÜSSEL", "Der Schlüssel liegt nicht im Schlüssel-Umschlag."],
+      ["SONNE", "Der Schlüssel liegt nicht im Sonnen-Umschlag."],
       ["STERN", "Der Schlüssel liegt nicht im Mond-Umschlag."]
     ],
-    answer: "SCHLUESSEL",
+    answer: "SONNE",
     hints: [
-      "Prüft die drei möglichen Orte nacheinander: Mond, Schlüssel und Stern.",
+      "Prüft die drei möglichen Orte nacheinander: Mond, Sonne und Stern.",
       "Für jeden Ort zählt, wie viele Aussagen dann wahr wären.",
       "Beim richtigen Umschlag muss genau eine Aussage wahr sein."
     ],
